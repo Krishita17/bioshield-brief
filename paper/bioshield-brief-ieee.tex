@@ -12,6 +12,8 @@
 \usepackage[T1]{fontenc}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
@@ -62,9 +64,40 @@ This is the dual-use tension in one sentence: one cannot keep the benefit and
 delete the risk, because they are two faces of the same capability. A
 protein-structure model that accelerates a cancer therapeutic is not a different
 artifact from one a malicious actor might misuse---it is the same artifact,
-pointed at a different goal. That is why ``just ban it'' is not an available
-move, and why this is a security-engineering problem rather than a prohibition
-problem.
+pointed at a different goal (Fig.~\ref{fig:dualuse}). That is why ``just ban
+it'' is not an available move, and why this is a security-engineering problem
+rather than a prohibition problem.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+              inner sep=3pt},
+  capbox/.style={box, fill=blue!12, text width=2.7cm},
+  good/.style={box, fill=green!14, text width=2.5cm},
+  risk/.style={box, fill=orange!18, text width=2.5cm},
+  gov/.style={box, fill=violet!14, text width=5.2cm},
+  outbox/.style={box, fill=black!8, text width=5.2cm},
+  arr/.style={-{Latex[length=2mm]}, thick},
+]
+\node[capbox]  (cap)  at (0,0)     {AI capability\\{\scriptsize design tool $\cdot$ LLM knowledge access}};
+\node[good] (good) at (-2.15,-1.55) {Beneficial application\\{\scriptsize drug discovery, vaccines}};
+\node[risk] (risk) at (2.15,-1.55)  {Misuse concern\\{\scriptsize lowered barrier to harm}};
+\node[gov]  (gov)  at (0,-3.35)  {Governance layer\\{\scriptsize access $\cdot$ context $\cdot$ use $\cdot$ audit}};
+\node[outbox]  (out)  at (0,-4.6)   {Keep the benefit; \emph{manage} (not delete) the risk};
+\draw[arr] (cap) -- (good);
+\draw[arr] (cap) -- (risk);
+\draw[dashed] (good) -- (risk)
+      node[midway, above, font=\scriptsize] {same artifact};
+\draw[arr] (good) -- (gov);
+\draw[arr] (risk) -- (gov);
+\draw[arr] (gov) -- (out);
+\end{tikzpicture}
+\caption{The dual-use tension. A single AI capability branches into benefit and
+misuse concern; the two are the same artifact pointed at different goals, so
+governance mediates access and use rather than deleting a branch.}
+\label{fig:dualuse}
+\end{figure}
 
 The policy world now treats this as urgent. In 2024--2025 the United States
 rewrote its core biosecurity oversight instruments; frontier AI developers
@@ -114,8 +147,43 @@ partial, so oversight must be layered.
 \item \textbf{The pace mismatch (a Collingridge problem).} Early on a technology
 is easy to shape but its risks are unclear; by the time risks are clear it is
 entrenched. Regulation written for last year's capability is structurally
-behind.
+behind (Fig.~\ref{fig:pace}).
 \end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1]
+% shaded governance gap (between capability curve and governance steps)
+\fill[orange!12]
+  (0,0.2) .. controls (3,0.45) and (4.6,2.1) .. (6.6,3.7)
+  -- (6.6,1.5) -- (6.0,1.5) -- (6.0,1.4) -- (4.5,1.4) -- (4.5,1.05)
+  -- (3.0,1.05) -- (3.0,0.6) -- (1.5,0.6) -- (1.5,0.25) -- (0,0.25) -- cycle;
+% axes
+\draw[-{Latex[length=1.6mm]}] (0,0) -- (7,0) node[right, font=\scriptsize] {Time};
+\draw[-{Latex[length=1.6mm]}] (0,0) -- (0,4.1);
+\node[rotate=90, font=\scriptsize, anchor=south] at (-0.25,2.0)
+     {Capability / oversight strength};
+% capability curve
+\draw[blue, very thick]
+  (0,0.2) .. controls (3,0.45) and (4.6,2.1) .. (6.6,3.7);
+% governance steps
+\draw[violet!80!black, thick]
+  (0,0.2) -- (1.5,0.2) -- (1.5,0.6) -- (3.0,0.6) -- (3.0,1.05)
+  -- (4.5,1.05) -- (4.5,1.4) -- (6.0,1.4) -- (6.6,1.4);
+% gap marker
+\draw[orange!75!black, dashed, {Latex[length=1.4mm]}-{Latex[length=1.4mm]}]
+  (6.0,1.5) -- (6.0,3.25);
+\node[font=\scriptsize\itshape, color=orange!75!black, align=left, anchor=west]
+     at (5.0,2.55) {widening\\ gap};
+% labels
+\node[font=\scriptsize\bfseries, color=blue, anchor=south east] at (6.6,3.7) {AI capability};
+\node[font=\scriptsize\bfseries, color=violet!80!black, anchor=west] at (1.6,0.72) {Governance};
+\end{tikzpicture}
+\caption{The pace mismatch (conceptual; no data). AI capability compounds
+smoothly while governance responds in lagging discrete steps---a Collingridge
+dilemma---so the gap between them widens over time.}
+\label{fig:pace}
+\end{figure}
 Security engineers live inside exactly this kind of irreducible tradeoff: attack
 surface is managed, not eliminated. That instinct---assume the capability
 exists, design layered controls around access and use, and instrument everything
@@ -123,9 +191,37 @@ to detect failure---is the transferable idea developed in
 Section~\ref{sec:lens}.
 
 \section{The Governance Gaps}
-The most useful way to see the gaps is as a \textbf{stack with seams}. Oversight
-is distributed across several actors, and the failures tend to live
-\emph{between} them rather than inside any one.
+The most useful way to see the gaps is as a \textbf{stack with seams}
+(Fig.~\ref{fig:gapmap}). Oversight is distributed across several actors, and the
+failures tend to live \emph{between} them rather than inside any one.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  layer/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+                inner sep=3pt, text width=2.7cm, minimum height=1.5cm,
+                fill=blue!9},
+  seam/.style={font=\scriptsize\itshape, color=orange!72!black, align=center,
+               text width=2.2cm},
+  arr/.style={-{Latex[length=2mm]}, thick, orange!72!black, dashed},
+]
+\node[layer] (l1) at (0,0)  {\textbf{L1}\\ Model developers\\ {\scriptsize voluntary, non-uniform}};
+\node[layer] (l2) at (3.6,0){\textbf{L2}\\ Design-tool providers\\ {\scriptsize relative blind spot}};
+\node[layer] (l3) at (7.2,0){\textbf{L3}\\ DNA synthesis screening\\ {\scriptsize incompletely adopted}};
+\node[layer] (l4) at (10.8,0){\textbf{L4}\\ Research \& publication\\ {\scriptsize institution-by-institution}};
+\node[layer] (l5) at (14.4,0){\textbf{L5}\\ International (BWC, UN)\\ {\scriptsize no standing verification}};
+\draw[arr] (l1) -- (l2); \draw[arr] (l2) -- (l3);
+\draw[arr] (l3) -- (l4); \draw[arr] (l4) -- (l5);
+\node[seam] at ($(l1)!0.5!(l2)+(0,1.35)$) {seam: no external sign-off};
+\node[seam] at ($(l2)!0.5!(l3)+(0,1.35)$) {seam: design layer under-evaluated};
+\node[seam] at ($(l3)!0.5!(l4)+(0,1.35)$) {seam: benchtop / route-around};
+\node[seam] at ($(l4)!0.5!(l5)+(0,1.35)$) {seam: AI-DURC between pipelines};
+\end{tikzpicture}
+\caption{Governance-gap map: the biosecurity oversight stack as a left-to-right
+pipeline. Each layer is improving, but the exposure lives in the \emph{seams}
+between layers---a path no single regulator owns.}
+\label{fig:gapmap}
+\end{figure*}
 
 \textit{Layer 1---Model developers.} Frontier labs publish capability frameworks
 naming biological risk. Anthropic's Responsible Scaling Policy defines CBRN
