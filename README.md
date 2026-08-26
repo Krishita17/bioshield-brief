@@ -17,6 +17,8 @@ It answers three questions:
 
 | Path | What it is |
 |---|---|
+| [`paper/bioshield-brief-ieee.pdf`](paper/bioshield-brief-ieee.pdf) | **IEEE-formatted paper (PDF)** — two-column conference style |
+| [`paper/bioshield-brief-ieee.tex`](paper/bioshield-brief-ieee.tex) | LaTeX source (IEEEtran); rebuild with `tectonic` |
 | [`brief/bioshield-brief.md`](brief/bioshield-brief.md) | The full explainer (~2,300 words, fully cited) |
 | [`brief/executive-summary.md`](brief/executive-summary.md) | One-page abstract |
 | [`figures/security-translation-table.md`](figures/security-translation-table.md) | **Signature figure** — security ↔ biosecurity translation |
@@ -26,6 +28,8 @@ It answers three questions:
 | [`docs/writing-spec.md`](docs/writing-spec.md) | The reproducible writing spec |
 
 Mermaid `.mmd` figures render on GitHub via the [Mermaid Live Editor](https://mermaid.live) or any Mermaid-enabled Markdown viewer.
+
+**Rebuilding the IEEE PDF:** `cd paper && tectonic bioshield-brief-ieee.tex` (installs the IEEEtran class automatically on first run; no full TeX distribution needed).
 
 ## Sourcing
 
