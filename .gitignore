@@ -1,0 +1,12 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*~
+.*.swp
+.vscode/
+.idea/
+
+# Local scratch / rendered exports (regenerate from source)
+scratch/
+*.tmp
+/exports/

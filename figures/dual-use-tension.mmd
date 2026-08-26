@@ -1,0 +1,26 @@
+%% Figure 1 — The dual-use tension.
+%% A single AI capability branches into benefit and misuse concern;
+%% governance is the mediating layer, not a switch that deletes one branch.
+%% Author: Krishita Sanjay Choksi. Conceptual and non-operational.
+flowchart TD
+    C["AI capability<br/>(e.g. biological design tool,<br/>LLM knowledge access)"]
+    C --> B["Beneficial application<br/>drug discovery · vaccines · diagnostics"]
+    C --> M["Misuse concern<br/>lowered barrier to biological harm"]
+
+    B -.same artifact,<br/>different goal.- M
+
+    G{{"Governance layer<br/>access · context · use · audit"}}
+    B --> G
+    M --> G
+    G --> O["Outcome:<br/>keep the benefit,<br/>manage (not delete) the risk"]
+
+    classDef cap fill:#1f6feb,stroke:#0b3d91,color:#fff;
+    classDef good fill:#1a7f37,stroke:#0f5323,color:#fff;
+    classDef risk fill:#b35900,stroke:#7a3d00,color:#fff;
+    classDef gov fill:#6e40c9,stroke:#432874,color:#fff;
+    classDef out fill:#24292f,stroke:#000,color:#fff;
+    class C cap;
+    class B good;
+    class M risk;
+    class G gov;
+    class O out;

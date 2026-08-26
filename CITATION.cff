@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "BioShield Brief — AI in Biosecurity: Dual-Use Risks and Governance Gaps"
+message: "If you reference this work, please cite it as below."
+type: report
+authors:
+  - family-names: "Choksi"
+    given-names: "Krishita Sanjay"
+    alias: "Krishita17"
+abstract: >-
+  A short, non-operational, defensive policy explainer mapping the dual-use
+  risks of AI in biosecurity and the governance gaps across the oversight stack
+  (model developers, biological design tools, DNA synthesis screening, research
+  and publication oversight, and international coordination), written from a
+  security-engineering perspective. Its signature contribution is a translation
+  table mapping security-engineering concepts (threat modeling, defense-in-depth,
+  least privilege, input validation, provenance, red-teaming, incident reporting)
+  onto biosecurity-governance mechanisms.
+keywords:
+  - ai-governance
+  - biosecurity
+  - dual-use
+  - ai-safety
+  - biosafety
+  - security-engineering
+  - dna-synthesis-screening
+  - ai-policy
+  - threat-modeling
+version: "1.0"
+date-released: "2026-08-25"
+license: CC-BY-4.0

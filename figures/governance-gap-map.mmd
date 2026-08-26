@@ -1,0 +1,25 @@
+%% Figure 2 — Governance-gap map: the oversight stack and its seams.
+%% The failures live BETWEEN the layers, not inside any one.
+%% Author: Krishita Sanjay Choksi. Conceptual and non-operational.
+flowchart TB
+    subgraph STACK["Biosecurity oversight stack"]
+        direction TB
+        L1["Layer 1 — Model developers<br/><i>voluntary, self-administered, non-uniform thresholds</i>"]
+        L2["Layer 2 — Biological design-tool providers<br/><i>relative blind spot; LLM-shaped frameworks</i>"]
+        L3["Layer 3 — DNA synthesis screening<br/><i>voluntary, incompletely adopted, in revision</i>"]
+        L4["Layer 4 — Research oversight & publication (DURC/PEPP)<br/><i>institution-by-institution; self-policed norms</i>"]
+        L5["Layer 5 — International coordination (BWC, UN)<br/><i>no standing verification; tracks loosely linked</i>"]
+    end
+
+    L1 -. "SEAM: no external sign-off before deployment" .-> L2
+    L2 -. "SEAM: design layer under-evaluated" .-> L3
+    L3 -. "SEAM: benchtop devices / route-around" .-> L4
+    L4 -. "SEAM: AI-DURC falls between review pipelines" .-> L5
+
+    NOTE["The exposure is the seams:<br/>a path no single regulator owns."]
+    L5 --- NOTE
+
+    classDef layer fill:#0d1117,stroke:#1f6feb,color:#fff;
+    classDef note fill:#b35900,stroke:#7a3d00,color:#fff;
+    class L1,L2,L3,L4,L5 layer;
+    class NOTE note;
