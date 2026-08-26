@@ -90,7 +90,7 @@ It is not a prediction of doom, and not a claim that today's models are turnkey 
 
 ## 8. Responsible-scope note
 
-- **Purpose:** education and governance analysis for a policy and fellowship audience.
+- **Purpose:** education and governance analysis for a policy audience.
 - **Scope limit:** intentionally **non-operational** — this brief discusses risk categories and policy responses only. It contains no methods, pathways, agents, or any content that provides uplift toward biological harm. Capability categories are named at the level a policymaker needs and no lower.
 - **Stance:** defensive and evenhanded — it surfaces tensions and presents the range of expert positions rather than advocating a single contested one.
 

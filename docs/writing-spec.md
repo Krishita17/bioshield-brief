@@ -6,13 +6,13 @@ The reproducible spec behind this repo: what the piece is, how it's structured, 
 
 ## 1. Purpose
 
-A short, rigorously-sourced explainer that maps the dual-use risks of AI in biosecurity and the governance gaps, written from a security-engineer's perspective. It is a defensive, governance-oriented artifact for a policy / fellowship audience — a credibility bridge from an AI + medical-device-security background into biotech/biosecurity policy.
+A short, rigorously-sourced explainer that maps the dual-use risks of AI in biosecurity and the governance gaps, written from a security-engineer's perspective. It is a defensive, governance-oriented artifact for a policy audience — a credibility bridge from an AI + medical-device-security background into biotech/biosecurity policy.
 
 **One-line pitch:** maps the dual-use risks of AI in biosecurity and the governance gaps, from a security-engineer's lens — credibility in biotech policy without leaving the AI/security lane.
 
 ## 2. Audience
 
-Fellowship reviewers and policy readers at the AI–biotech intersection. They spot bluffing instantly; rigor and evenhandedness read as maturity.
+Policy readers and reviewers at the AI–biotech intersection. They spot bluffing instantly; rigor and evenhandedness read as maturity.
 
 ## 3. Structure (target ~2,000–2,500 words)
 

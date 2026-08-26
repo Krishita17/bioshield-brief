@@ -6,7 +6,7 @@
 
 ## Why this exists
 
-Fellowships at the AI–biotech intersection want to see reasoning across both fields *and* governance. This brief plants a flag in biosecurity policy from an AI + medical-device-security background — the differentiator is a **security-engineering lens** (threat modeling, defense-in-depth, least privilege, provenance, red-teaming) applied to a domain usually dominated by life scientists and policy generalists.
+Work at the AI–biotech intersection calls for reasoning across both fields *and* governance. This brief plants a flag in biosecurity policy from an AI + medical-device-security background — the differentiator is a **security-engineering lens** (threat modeling, defense-in-depth, least privilege, provenance, red-teaming) applied to a domain usually dominated by life scientists and policy generalists.
 
 It answers three questions:
 1. **How is AI changing biosecurity risk?** — the dual-use tension.
